@@ -13,6 +13,7 @@ import { ReportIssue } from './pages/ReportIssue';
 import { MyIssues } from './pages/MyIssues';
 import { Leaderboard } from './pages/Leaderboard';
 import { ExplorePage } from './pages/ExplorePage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { Toaster } from './components/ui/sonner';
 
 function AppRouter() {
@@ -68,6 +69,15 @@ function AppRouter() {
           element={
             <ProtectedRoute>
               <ExplorePage />
+            </ProtectedRoute>
+          }
+        />
+        
+        <Route
+          path="/analytics"
+          element={
+            <ProtectedRoute>
+              <AnalyticsPage />
             </ProtectedRoute>
           }
         />

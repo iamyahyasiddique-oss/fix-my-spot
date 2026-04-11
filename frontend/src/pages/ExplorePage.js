@@ -33,6 +33,8 @@ export const ExplorePage = () => {
   const [viewMode, setViewMode] = useState('grid'); // grid or map
   const [loading, setLoading] = useState(true);
   const [selectedIssue, setSelectedIssue] = useState(null);
+  const [comments, setComments] = useState([]);
+  const [newComment, setNewComment] = useState('');
 
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -70,6 +72,38 @@ export const ExplorePage = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const fetchComments = async (issueId) => {
+    try {
+      const { data } = await axios.get(`${BACKEND_URL}/api/issues/${issueId}/comments`, {
+        withCredentials: true
+      });
+      setComments(data);
+    } catch (error) {
+      console.error('Failed to fetch comments:', error);
+    }
+  };
+
+  const handleAddComment = async (issueId) => {
+    if (!newComment.trim()) return;
+    
+    try {
+      await axios.post(
+        `${BACKEND_URL}/api/issues/${issueId}/comments`,
+        { text: newComment },
+        { withCredentials: true }
+      );
+      setNewComment('');
+      await fetchComments(issueId);
+    } catch (error) {
+      console.error('Failed to add comment:', error);
+    }
+  };
+
+  const handleIssueClick = async (issue) => {
+    setSelectedIssue(issue);
+    await fetchComments(issue.id);
   };
 
   const getStatusColor = (status) => {
@@ -348,6 +382,48 @@ export const ExplorePage = () => {
               <div className="mb-4">
                 <span className="text-sm text-stone-500">Location:</span>
                 <p className="text-sm font-medium text-stone-900 mt-1">{selectedIssue.address}</p>
+              </div>
+
+              {/* Comments Section */}
+              <div className="border-t border-stone-200 pt-6">
+                <h3 className="text-lg font-semibold text-stone-900 mb-4">Comments ({comments.length})</h3>
+                
+                <div className="space-y-4 mb-4 max-h-60 overflow-y-auto">
+                  {comments.length === 0 ? (
+                    <p className="text-sm text-stone-500 italic">No comments yet. Be the first to comment!</p>
+                  ) : (
+                    comments.map((comment) => (
+                      <div key={comment.id} className="bg-stone-50 p-4 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-stone-900">{comment.user_name}</span>
+                          <span className="text-xs text-stone-500">
+                            {new Date(comment.created_at).toLocaleString()}
+                          </span>
+                        </div>
+                        <p className="text-sm text-stone-700">{comment.text}</p>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={newComment}
+                    onChange={(e) => setNewComment(e.target.value)}
+                    placeholder="Add a comment..."
+                    className="flex-1 px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent"
+                    onKeyPress={(e) => e.key === 'Enter' && handleAddComment(selectedIssue.id)}
+                    data-testid="comment-input"
+                  />
+                  <button
+                    onClick={() => handleAddComment(selectedIssue.id)}
+                    className="px-4 py-2 bg-green-800 text-white rounded-lg hover:bg-green-900 font-medium"
+                    data-testid="add-comment-btn"
+                  >
+                    Post
+                  </button>
+                </div>
               </div>
             </div>
           </div>

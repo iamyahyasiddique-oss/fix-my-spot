@@ -208,6 +208,14 @@ export const CitizenDashboard = () => {
                   <PhosphorIcons.Trophy size={20} className="inline mr-2" />
                   View Leaderboard
                 </Link>
+                <Link
+                  to="/analytics"
+                  className="block px-4 py-3 bg-purple-50 text-purple-800 rounded-lg hover:bg-purple-100 font-medium transition-colors"
+                  data-testid="quick-analytics"
+                >
+                  <PhosphorIcons.ChartBar size={20} className="inline mr-2" />
+                  Analytics Dashboard
+                </Link>
               </div>
             </div>
 
