@@ -84,7 +84,7 @@ export const ExplorePage = () => {
       garbage: <PhosphorIcons.Trash size={20} />,
       streetlight: <PhosphorIcons.Lightbulb size={20} />,
       sewage: <PhosphorIcons.Drop size={20} />,
-      water: <PhosphorIcons.Faucet size={20} />,
+      water: <PhosphorIcons.Drop size={20} />,
       electrical: <PhosphorIcons.Lightning size={20} />,
       road: <PhosphorIcons.Warning size={20} />,
       park: <PhosphorIcons.Tree size={20} />,

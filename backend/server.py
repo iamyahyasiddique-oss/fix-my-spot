@@ -589,7 +589,7 @@ async def get_categories():
         {"id": "garbage", "name": "Garbage", "icon": "Trash"},
         {"id": "streetlight", "name": "Street Light", "icon": "Lightbulb"},
         {"id": "sewage", "name": "Sewage", "icon": "Drop"},
-        {"id": "water", "name": "Water Supply", "icon": "FaucetSimple"},
+        {"id": "water", "name": "Water Supply", "icon": "Drop"},
         {"id": "electrical", "name": "Electrical", "icon": "Lightning"},
         {"id": "road", "name": "Road Damage", "icon": "Warning"},
         {"id": "park", "name": "Park Maintenance", "icon": "Tree"},
