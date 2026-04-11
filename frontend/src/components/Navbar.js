@@ -69,6 +69,13 @@ export const Navbar = () => {
             {user ? (
               <>
                 <Link
+                  to="/explore"
+                  className="text-stone-700 hover:text-stone-900 font-medium"
+                  data-testid="nav-explore"
+                >
+                  Explore
+                </Link>
+                <Link
                   to={user.role === 'municipal' || user.role === 'admin' ? '/municipal/dashboard' : '/citizen/dashboard'}
                   className="text-stone-700 hover:text-stone-900 font-medium"
                   data-testid="nav-dashboard"

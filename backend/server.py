@@ -115,6 +115,7 @@ class IssueCreate(BaseModel):
     location: Dict[str, float]  # {lat: float, lng: float}
     address: str
     photo_url: Optional[str] = None
+    photos: Optional[List[str]] = []  # Multiple base64 images
 
 class IssueUpdate(BaseModel):
     status: Optional[str] = None  # pending, in-progress, resolved
@@ -129,6 +130,7 @@ class IssueResponse(BaseModel):
     location: Dict[str, float]
     address: str
     photo_url: Optional[str]
+    photos: Optional[List[str]] = []
     created_by: str
     created_by_name: str
     assigned_to: Optional[str]
@@ -378,6 +380,7 @@ async def create_issue(issue: IssueCreate, current_user: dict = Depends(get_curr
         "location": issue.location,
         "address": issue.address,
         "photo_url": issue.photo_url,
+        "photos": issue.photos or [],
         "created_by": current_user["id"],
         "created_by_name": current_user["name"],
         "assigned_to": None,
@@ -420,6 +423,7 @@ async def create_issue(issue: IssueCreate, current_user: dict = Depends(get_curr
 async def get_issues(
     status: Optional[str] = None,
     category: Optional[str] = None,
+    search: Optional[str] = None,
     my_issues: bool = False,
     current_user: Optional[dict] = Depends(get_current_user)
 ):
@@ -428,10 +432,16 @@ async def get_issues(
         query["status"] = status
     if category:
         query["category"] = category
+    if search:
+        query["$or"] = [
+            {"title": {"$regex": search, "$options": "i"}},
+            {"description": {"$regex": search, "$options": "i"}},
+            {"address": {"$regex": search, "$options": "i"}}
+        ]
     if my_issues and current_user:
         query["created_by"] = current_user["id"]
     
-    issues = await db.issues.find(query, {"_id": 0}).to_list(1000)
+    issues = await db.issues.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
     
     # Add comments count
     for issue in issues:

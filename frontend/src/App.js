@@ -12,7 +12,7 @@ import { CitizenDashboard } from './pages/CitizenDashboard';
 import { ReportIssue } from './pages/ReportIssue';
 import { MyIssues } from './pages/MyIssues';
 import { Leaderboard } from './pages/Leaderboard';
-import { MunicipalDashboard } from './pages/MunicipalDashboard';
+import { ExplorePage } from './pages/ExplorePage';
 import { Toaster } from './components/ui/sonner';
 
 function AppRouter() {
@@ -59,6 +59,15 @@ function AppRouter() {
           element={
             <ProtectedRoute requireRole="citizen">
               <Leaderboard />
+            </ProtectedRoute>
+          }
+        />
+        
+        <Route
+          path="/explore"
+          element={
+            <ProtectedRoute>
+              <ExplorePage />
             </ProtectedRoute>
           }
         />

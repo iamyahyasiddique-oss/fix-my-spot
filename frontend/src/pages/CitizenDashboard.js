@@ -139,11 +139,24 @@ export const CitizenDashboard = () => {
               ) : (
                 <div className="space-y-4">
                   {issues.slice(0, 5).map((issue) => (
-                    <div key={issue.id} className="border border-stone-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-testid="issue-card">
-                      <div className="flex justify-between items-start">
-                        <div className="flex-1">
-                          <h3 className="font-semibold text-stone-900">{issue.title}</h3>
-                          <p className="text-sm text-stone-600 mt-1">{issue.description}</p>
+                    <div key={issue.id} className="border border-stone-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow" data-testid="issue-card">
+                      <div className="flex">
+                        {issue.photos && issue.photos.length > 0 && (
+                          <img
+                            src={issue.photos[0]}
+                            alt={issue.title}
+                            className="w-32 h-32 object-cover"
+                          />
+                        )}
+                        <div className="flex-1 p-4">
+                          <div className="flex justify-between items-start mb-2">
+                            <h3 className="font-semibold text-stone-900">{issue.title}</h3>
+                            <span className={`px-3 py-1 rounded-full text-xs font-medium border flex items-center space-x-1 ${getStatusColor(issue.status)}`}>
+                              {getStatusIcon(issue.status)}
+                              <span className="capitalize">{issue.status.replace('-', ' ')}</span>
+                            </span>
+                          </div>
+                          <p className="text-sm text-stone-600 mt-1 line-clamp-2">{issue.description}</p>
                           <div className="flex items-center space-x-3 mt-2">
                             <span className="text-xs text-stone-500">
                               <PhosphorIcons.MapPin size={14} className="inline mr-1" />
@@ -152,10 +165,6 @@ export const CitizenDashboard = () => {
                             <span className="text-xs text-stone-500">{new Date(issue.created_at).toLocaleDateString()}</span>
                           </div>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium border flex items-center space-x-1 ${getStatusColor(issue.status)}`}>
-                          {getStatusIcon(issue.status)}
-                          <span className="capitalize">{issue.status.replace('-', ' ')}</span>
-                        </span>
                       </div>
                     </div>
                   ))}
@@ -182,6 +191,14 @@ export const CitizenDashboard = () => {
                 >
                   <PhosphorIcons.Plus size={20} className="inline mr-2" />
                   Report New Issue
+                </Link>
+                <Link
+                  to="/explore"
+                  className="block px-4 py-3 bg-blue-50 text-blue-800 rounded-lg hover:bg-blue-100 font-medium transition-colors"
+                  data-testid="quick-explore"
+                >
+                  <PhosphorIcons.MagnifyingGlass size={20} className="inline mr-2" />
+                  Explore All Issues
                 </Link>
                 <Link
                   to="/citizen/leaderboard"

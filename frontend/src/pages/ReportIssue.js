@@ -19,11 +19,13 @@ export const ReportIssue = () => {
     description: '',
     category: '',
     location: { lat: 19.0760, lng: 72.8777 },
-    address: ''
+    address: '',
+    photos: []
   });
   const [recording, setRecording] = useState(false);
   const [mediaRecorder, setMediaRecorder] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [imagePreviews, setImagePreviews] = useState([]);
 
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -87,6 +89,41 @@ export const ReportIssue = () => {
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleImageUpload = (e) => {
+    const files = Array.from(e.target.files);
+    
+    if (files.length + formData.photos.length > 5) {
+      toast.error('Maximum 5 images allowed');
+      return;
+    }
+
+    files.forEach((file) => {
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Each image must be less than 5MB');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64 = reader.result;
+        setFormData(prev => ({
+          ...prev,
+          photos: [...prev.photos, base64]
+        }));
+        setImagePreviews(prev => [...prev, base64]);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeImage = (index) => {
+    setFormData(prev => ({
+      ...prev,
+      photos: prev.photos.filter((_, i) => i !== index)
+    }));
+    setImagePreviews(prev => prev.filter((_, i) => i !== index));
   };
 
   const startRecording = async () => {
