@@ -17,7 +17,7 @@ import bcrypt
 import jwt
 import secrets
 
-from emergentintegrations.llm.openai import OpenAISpeechToText
+
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
@@ -29,7 +29,6 @@ JWT_SECRET = os.environ.get("JWT_SECRET")
 JWT_ALGORITHM = "HS256"
 
 # Initialize OpenAI Speech-to-Text
-stt = OpenAISpeechToText(api_key=os.environ.get("EMERGENT_LLM_KEY"))
 
 # Create the main app
 app = FastAPI()
